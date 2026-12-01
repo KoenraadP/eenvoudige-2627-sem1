@@ -16,6 +16,8 @@ namespace HogerLager
         #region globals
 
         int randomNumber;
+        // bijhouden hoeveel beurten we hebben
+        int tries = 3;
 
         #endregion
 
@@ -37,7 +39,7 @@ namespace HogerLager
             }
             else
             {
-                return "Jammer,  het cijfer was " + randomNumber;
+                return "Jammer,  probeer nog eens.";
             }
         }
 
@@ -59,6 +61,9 @@ namespace HogerLager
 
         private void btnGuess_Click(object sender, EventArgs e)
         {
+            // bij iedere klik aantal beurten verminderen
+            tries--;
+
             // cijfer uitlezen
             int guessedNumber = Convert.ToInt32(txtGuess.Text);
 
@@ -67,6 +72,12 @@ namespace HogerLager
 
             // feedback tonen in messagebox
             MessageBox.Show(feedback);
+
+            // programma afsluiten na drie keer proberen
+            if (tries == 0 || guessedNumber == randomNumber)
+            {
+                Close();
+            }
         }
     }
 }
