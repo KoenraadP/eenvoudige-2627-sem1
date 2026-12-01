@@ -39,7 +39,16 @@ namespace HogerLager
             }
             else
             {
-                return "Jammer,  probeer nog eens.";
+                if (guessedNumber > randomNumber)
+                {
+                    return "Probeer nog eens, het cijfer is kleiner - je kan nog "
+                        + tries + " keer proberen";
+                }
+                else
+                {
+                    return "Probeer nog eens, het cijfer is groter - je kan nog "
+                        + tries + " keer proberen";
+                }
             }
         }
 
@@ -52,7 +61,7 @@ namespace HogerLager
             Random rnd = new Random();
 
             // random cijfer aanmaken vanaf 1 tot en met 5
-            randomNumber = rnd.Next(1,6);
+            randomNumber = rnd.Next(1, 6);
             Console.WriteLine(randomNumber.ToString());
 
             // grootst mogelijke cijfer met int
