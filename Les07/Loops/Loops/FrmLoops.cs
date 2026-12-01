@@ -45,14 +45,26 @@ namespace Loops
         // maak dezelfde methode maar deze keer met while en niet met for
         private void WhileLoop()
         {
+            string output = "";
 
+            int i = 1;
+
+            while (i <= 10)
+            {
+                output += i;
+                output += "\r\n";
+                i++;
+            }
+
+            txtLoop.Text = output.Trim();
         }
 
         #endregion
 
         private void btnLoop_Click(object sender, EventArgs e)
         {
-            ForLoop();
+            //ForLoop();
+            WhileLoop();
         }
     }
 }
