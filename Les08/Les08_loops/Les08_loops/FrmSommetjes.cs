@@ -22,6 +22,9 @@ namespace Les08_loops
             // max uitlezen en opslaan in variabele
             int max = Convert.ToInt32(txtMax.Text);
 
+            // operator uitlezen en opslaan in variabele
+            string operation = txtOperator.Text;
+
             // Random initialiseren
             Random rnd = new Random();
 
@@ -31,10 +34,23 @@ namespace Les08_loops
             // 10 keer random cijfer maken met for loop
             for (int i = 0; i < 10; i++)
             {
-                // random cijfer maken vanaf 0 tot en met max
+                // random cijfers maken vanaf 0 tot en met max
                 int randomNumber = rnd.Next(max + 1);
+                int randomNumber2 = rnd.Next(max + 1);
+
+                // controleren of tweede cijfer hetzelfde is als eerste cijfer
+                // while loop --> blijven tweede cijfer aanmaken tot het
+                // zeker niet meer hetzelfde is als het eerste cijfer
+                while (randomNumber == randomNumber2)
+                {
+                    randomNumber2 = rnd.Next(max + 1);
+                }
+
                 // cijfer toevoegen aan output en een witregel toevoegen
-                output += randomNumber + "\r\n";
+                output += randomNumber 
+                        + " " + operation 
+                        + " " + randomNumber2 
+                        + "\r\n";
             }
 
             // output in textbox plaatsen
