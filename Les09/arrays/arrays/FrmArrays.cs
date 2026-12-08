@@ -65,6 +65,7 @@ namespace arrays
             // array met integers maken
             // in dit voorbeeld met 10 vaste elementen
             //int[] numbers = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+            string[] names = { "Adam", "Tessa", "Mehdi" };
 
             // eerste element uit array toevoegen aan listbox
             //lbxArrayDemo.Items.Add(numbers[0]);
