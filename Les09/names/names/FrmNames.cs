@@ -51,6 +51,7 @@ namespace names
 
         private void FrmNames_Load(object sender, EventArgs e)
         {
+            // array initialiseren met specifieke namen
             names = new[] { "Mehdi", "Tessa", "Heven", "Adam", 
                 "Kseniia", "Gwen", "Patricija", "Ricardo", "Dünya",
                 "Koenraad"};
@@ -61,11 +62,11 @@ namespace names
             // korte versie met enkel de range check
             int index = Convert.ToInt32(txtNumber.Text);
 
-            if (index >=0 && index < names.Length)
+            //if (index >=0 && index < names.Length)
             {
                 txtName.Text = names[index];
             }
-            else
+            //else
             {
                 MessageBox.Show("Kies een cijfer tussen 0 en "
                                 + (names.Length - 1));
