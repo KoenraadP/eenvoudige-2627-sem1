@@ -60,5 +60,24 @@ namespace sorting
             // array initialiseren op 100 plaatsen/indexen
             numbers = new int[100];
         }
+
+        private void btnSort_Click(object sender, EventArgs e)
+        {
+            // array sorteren van klein naar groot
+            Array.Sort(numbers);
+
+            // tonen in tweede listbox
+            UpdateBox(numbers, lbxSorted);
+        }
+
+        private void btnThree_Click(object sender, EventArgs e)
+        {
+            lbxThree.Items.Clear();
+
+            for (int i = 0; i < 3; i++)
+            {
+                lbxThree.Items.Add(numbers[i]);
+            }
+        }
     }
 }

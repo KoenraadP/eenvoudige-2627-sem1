@@ -54,6 +54,7 @@
             this.btnSort.TabIndex = 1;
             this.btnSort.Text = "Sorteren";
             this.btnSort.UseVisualStyleBackColor = true;
+            this.btnSort.Click += new System.EventHandler(this.btnSort_Click);
             // 
             // btnThree
             // 
@@ -63,6 +64,7 @@
             this.btnThree.TabIndex = 2;
             this.btnThree.Text = "Eerste drie";
             this.btnThree.UseVisualStyleBackColor = true;
+            this.btnThree.Click += new System.EventHandler(this.btnThree_Click);
             // 
             // lbxRandom
             // 
