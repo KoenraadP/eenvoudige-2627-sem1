@@ -1,11 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.ComponentModel.Design.Serialization;
 using System.Windows.Forms;
 
 namespace names
@@ -26,6 +20,8 @@ namespace names
 
         #region methods
 
+        // methode om te controleren of een string
+        // kan omgezet worden naar een int
         private bool IsNumber(string input)
         {
             try
@@ -39,6 +35,8 @@ namespace names
             }
         }
 
+        // methode om te controleren of een opgegeven
+        // cijfer een correcte index is voor een array
         private bool InRange(int index, string[] array)
         {
             if (index >= 0 && index < array.Length)
@@ -53,12 +51,31 @@ namespace names
 
         private void FrmNames_Load(object sender, EventArgs e)
         {
-            names = new[] { "Mehdi", "Tessa", "Heven", "Adam", "Kseniia", "Gwen", "Patricija", "Ricardo", "Dünya" };
+            names = new[] { "Mehdi", "Tessa", "Heven", "Adam", 
+                "Kseniia", "Gwen", "Patricija", "Ricardo", "Dünya",
+                "Koenraad"};
         }
 
         private void btnName_Click(object sender, EventArgs e)
         {
-            if (IsNumber(txtNumber.Text))
+            // korte versie met enkel de range check
+            int index = Convert.ToInt32(txtNumber.Text);
+
+            if (index >=0 && index < names.Length)
+            {
+                txtName.Text = names[index];
+            }
+            else
+            {
+                MessageBox.Show("Kies een cijfer tussen 0 en "
+                                + (names.Length - 1));
+            }
+            
+            // langere versie met aparte validatie methodes
+
+            //txtName.Text = names[Convert.ToInt32(txtNumber.Text)]
+
+            /*if (IsNumber(txtNumber.Text))
             {
                 int chosenIndex = Convert.ToInt32(txtNumber.Text);
                 if (InRange(chosenIndex, names))
@@ -73,7 +90,7 @@ namespace names
             else
             {
                 MessageBox.Show("Enkel cijfers invoeren!");
-            }
+            }*/
         }
     }
 }
