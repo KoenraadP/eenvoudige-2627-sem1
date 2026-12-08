@@ -44,7 +44,10 @@ namespace arrays
         // methode die alle elementen uit een array
         // toevoegt aan een listbox
         private void UpdateBox(int[] array, ListBox box)
-        {         
+        {
+            // listbox eerst leeg maken voor de update
+            box.Items.Clear();
+
             // foreach overloopt alle elementen binnen de array
             // var --> wordt automatisch aangepast naar correcte data type
             // in dit geval wordt dat dus 'int'
