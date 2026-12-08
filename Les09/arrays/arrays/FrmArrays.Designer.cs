@@ -59,6 +59,7 @@
             this.Controls.Add(this.btnNumbers);
             this.Name = "FrmArrays";
             this.Text = "Form1";
+            this.Load += new System.EventHandler(this.FrmArrays_Load);
             this.ResumeLayout(false);
 
         }
