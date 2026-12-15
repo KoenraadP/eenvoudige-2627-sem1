@@ -181,5 +181,16 @@ namespace Bestelling
                             new Font("Arial", 24),
                             Brushes.Black, 100,100);
         }
+
+        // alles resetten met nieuwe bestelling knop
+        private void btnNewOrder_Click(object sender, EventArgs e)
+        {
+            // list leeg maken
+            orderItems.Clear();
+            // listbox updaten zodat deze ook weer leeg is
+            UpdateOrder();
+            // overzicht textbox ook leeg maken
+            txtSummary.Clear();
+        }
     }
 }

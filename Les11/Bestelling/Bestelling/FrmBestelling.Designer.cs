@@ -49,6 +49,7 @@
             this.btnNewOrder.TabIndex = 0;
             this.btnNewOrder.Text = "Nieuwe bestelling";
             this.btnNewOrder.UseVisualStyleBackColor = true;
+            this.btnNewOrder.Click += new System.EventHandler(this.btnNewOrder_Click);
             // 
             // txtItem
             // 
