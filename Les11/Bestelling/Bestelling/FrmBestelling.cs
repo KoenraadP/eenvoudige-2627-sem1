@@ -37,18 +37,67 @@ namespace Bestelling
             }
         }
 
+        // methode om alle geselecteerde items te verwijderen uit list
+        private void DeleteItems()
+        {
+            // via foreach alle elemente uit 'geselecteerde items' overlopen
+            foreach(var item in lbxOrder.SelectedItems)
+            {
+                // verwijderen uit de list
+                orderItems.Remove(item.ToString());
+            }
+        }
+
+        // methode om summary op te bouwen die geplaatst
+        // moet worden in txtSummary
+        private string GenerateSummary()
+        {
+            string output = "";
+
+            // alle elementen in list overlopen
+            // .Distinct() zorgt dat er geen duplicaten zijn
+            foreach (var item in orderItems.Distinct())
+            {
+                output += item.ToString() 
+                        + " x "
+                        + orderItems.Count(x => x == item)
+                        + "\r\n";
+            }
+
+            return output;
+        }
+
+        // methode om string te 'capitalisen'
+        // eerste letter hoofdletter, andere letters klein
+        private string Capitalise(string input)
+        {
+            string output = "";
+
+            // eerste letter string omzetten naar hoofdletter
+            output += char.ToUpper(input[0]);
+            // rest van string omzetten naar kleine letters
+            output += input.Substring(1).ToLower();
+
+            // eventuele spaties voor en na string nog wegnemen
+            return output.Trim();
+        }
+
         #endregion
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            // input van textbox toevoegen aan list
-            orderItems.Add(txtItem.Text);
+            // controleren of textbox 'niet' leeg is
+            if (txtItem.Text != "")
+            {
+                // input van textbox toevoegen aan list
+                orderItems.Add(Capitalise(txtItem.Text));
 
-            // methode uitvoeren om listbox te updaten
-            UpdateOrder();
+                // methode uitvoeren om listbox te updaten
+                UpdateOrder();
 
-            // textbox weer leeg maken
-            txtItem.Clear();
+                // textbox weer leeg maken
+                txtItem.Clear();
+            }            
         }
 
         private void FrmBestelling_Load(object sender, EventArgs e)
@@ -61,7 +110,26 @@ namespace Bestelling
             // als AcceptButton --> dit zorgt dat
             // we gewoon op enter moeten drukken
             // om de knop te activeren
-            AcceptButton = btnAdd;            
+            AcceptButton = btnAdd;
+
+            // zorgen dat er meer dan één item kan geselecteerd
+            // worden in de listbox
+            lbxOrder.SelectionMode = SelectionMode.MultiExtended;
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            // methode uitvoeren om alle geselecteerde elementen
+            // uit de list te verwijderen
+            DeleteItems();
+
+            // listbox opnieuw updaten
+            UpdateOrder();
+        }
+
+        private void btnSummary_Click(object sender, EventArgs e)
+        {
+            txtSummary.Text = GenerateSummary();
         }
     }
 }

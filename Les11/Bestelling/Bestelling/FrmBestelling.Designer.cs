@@ -61,6 +61,7 @@
             this.btnSummary.TabIndex = 2;
             this.btnSummary.Text = "Overzicht bestelling";
             this.btnSummary.UseVisualStyleBackColor = true;
+            this.btnSummary.Click += new System.EventHandler(this.btnSummary_Click);
             // 
             // btnAdd
             // 
@@ -80,6 +81,7 @@
             this.btnDelete.TabIndex = 4;
             this.btnDelete.Text = "Verwijderen";
             this.btnDelete.UseVisualStyleBackColor = true;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
             // lbxOrder
             // 
