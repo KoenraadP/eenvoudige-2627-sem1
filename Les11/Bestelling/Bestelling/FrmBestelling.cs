@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Printing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -90,14 +91,20 @@ namespace Bestelling
             if (txtItem.Text != "")
             {
                 // input van textbox toevoegen aan list
-                orderItems.Add(Capitalise(txtItem.Text));
-
-                // methode uitvoeren om listbox te updaten
-                UpdateOrder();
+                orderItems.Add(Capitalise(txtItem.Text));                
 
                 // textbox weer leeg maken
                 txtItem.Clear();
-            }            
+            }
+            // als er niets ingevuld staat, gebruik dan
+            // de selectie uit de combobox
+            else
+            {
+                orderItems.Add(cbxMenu.Text);
+            }
+
+            // methode uitvoeren om listbox te updaten
+            UpdateOrder();
         }
 
         private void FrmBestelling_Load(object sender, EventArgs e)
@@ -115,6 +122,20 @@ namespace Bestelling
             // zorgen dat er meer dan één item kan geselecteerd
             // worden in de listbox
             lbxOrder.SelectionMode = SelectionMode.MultiExtended;
+
+            // vaste reeks items in menu combobox tonen
+            string[] menuItems = { "Koffie", "Thee", "Muffin" };
+            foreach(var item in menuItems)
+            {
+                cbxMenu.Items.Add(item);
+            }
+
+            // eerste element al actief zetten
+            cbxMenu.SelectedIndex = 0;
+
+            // stijl van combobox aanpassen zodat
+            // er niet in kan 'gewerkt' worden
+            cbxMenu.DropDownStyle = ComboBoxStyle.DropDownList;
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
@@ -130,6 +151,35 @@ namespace Bestelling
         private void btnSummary_Click(object sender, EventArgs e)
         {
             txtSummary.Text = GenerateSummary();
+        }
+
+        private void btnPrint_Click(object sender, EventArgs e)
+        {
+            // maak nieuw document aan om te printen in de code
+            PrintDocument document = new PrintDocument();
+
+            // bladzijde of pagina toevoegen aan printdocument
+            document.PrintPage += Document_PrintPage;
+
+            // document instellen voor afdrukvoorbeeld (preview)
+            printPreviewDialog.Document = document;
+
+            // print preview venster groter maken
+            printPreviewDialog.ClientSize = new Size(800, 600);
+
+            // toon preview venster
+            printPreviewDialog.Show();
+        }
+
+        private void Document_PrintPage(object sender, PrintPageEventArgs e)
+        {
+            // tekst die moet geprint worden in variabele opslaan
+            string textToPrint = "Bestelling: \r\n\r\n" + txtSummary.Text;
+
+            // tekst 'tekenen' op blad
+            e.Graphics.DrawString(textToPrint,
+                            new Font("Arial", 24),
+                            Brushes.Black, 100,100);
         }
     }
 }
